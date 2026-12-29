@@ -1,0 +1,32 @@
+name: coletar vagas
+on:
+  schedule:
+    - cron: "17 10,17 * * 1-5"   # 07:17 e 14:17 em Recife (UTC-3)
+  workflow_dispatch:
+permissions:
+  contents: write                # só para gravar a branch "estado"
+concurrency: coletar
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262          # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065      # v5
+        with: { python-version: "3.12" }
+      - run: python coletor_vagas.py --teste
+      - run: python simulacao.py
+      - name: baixar memória
+        id: memoria
+        run: python memoria.py baixar
+      - run: python coletor_vagas.py
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+      - name: enviar memória
+        if: always() && steps.memoria.outcome == 'success'
+        run: python memoria.py enviar
+      - name: guardar descartadas
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4
+        with: { name: descartadas, path: descartadas.csv, retention-days: 14, if-no-files-found: ignore }

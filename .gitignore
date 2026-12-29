@@ -1,0 +1,16 @@
+# segredos
+.env
+.env.*
+!.env.example
+
+# gerados: a memória vai para a branch "estado"; a fila fica no Notion
+vistos.json
+vistos.tmp
+fila.md
+descartadas.csv
+__pycache__/
+
+# configuração pessoal de agentes
+.claude/settings.local.json
+CLAUDE.local.md
+/docs

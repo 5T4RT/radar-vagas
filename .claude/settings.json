@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Edit(./.env)"],
+    "ask": [
+      "Bash(git push:*)", "PowerShell(git push:*)",
+      "Bash(python coletor_vagas.py)", "PowerShell(python coletor_vagas.py)",
+      "Bash(python coletor_vagas.py --criar-notion:*)", "PowerShell(python coletor_vagas.py --criar-notion:*)",
+      "Bash(python coletor_vagas.py --fonte:*)", "PowerShell(python coletor_vagas.py --fonte:*)",
+      "Bash(python memoria.py enviar)", "PowerShell(python memoria.py enviar)"
+    ],
+    "allow": [
+      "Bash(python coletor_vagas.py --teste)", "PowerShell(python coletor_vagas.py --teste)",
+      "Bash(python simulacao.py)", "PowerShell(python simulacao.py)",
+      "Bash(python filtro.py:*)", "PowerShell(python filtro.py:*)"
+    ]
+  }
+}
