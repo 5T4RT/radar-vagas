@@ -40,6 +40,10 @@ def responder(req, timeout=0):
         r = {"data": GUPY[chave] if "offset=0" in u else []}
     elif "solides.com.br" in u:
         r = {"data": next(v for k, v in SOLIDES.items() if k + "=" in u) if "page=1&" in u else []}
+    elif "greenhouse.io" in u:
+        r = {"jobs": [{"id": i, "title": t, "company_name": "Gama", "location": {"name": l}, "first_published": ha(1), "content": "x",
+                       "absolute_url": f"https://job-boards.greenhouse.io/gama/jobs/{i}"}
+                      for i, t, l in ((1, "Dev Júnior Rust", "Remoto"), (2, "Dev Júnior Elixir", "Brasil"), (3, "Dev Júnior Lua", "Remote"))]}
     elif "api.inhire.app" in u:
         chamadas.append(u)
         if inhire_todo: erro(inhire_todo)
@@ -99,7 +103,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as pasta:
         notion_fora = False
         esperado = [("Analista de Suporte Jr.", "A publicar"), ("Assistente de TI", "Revisar"), ("Desenvolvedor Jr/Pl", "A publicar"),
                     ("Dev Python Júnior", "A publicar"),
-                    ("Desenvolvedor PHP", "Revisar"), ("QA Júnior", "A publicar"), ("Suporte de TI", "A publicar")]
+                    ("Desenvolvedor PHP", "Revisar"), ("Dev Júnior Rust", "A publicar"), ("Dev Júnior Elixir", "Revisar"), ("QA Júnior", "A publicar"), ("Suporte de TI", "A publicar")]
         esperado.sort()
         cair_no_card, gupy_lenta = 3, True
         antes = rodar(); links = [p["Link"]["url"] for p in paginas]; textos = [p["Mensagem"]["rich_text"][0]["text"]["content"] for p in paginas]

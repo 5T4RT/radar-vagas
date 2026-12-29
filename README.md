@@ -2,7 +2,7 @@
 
 Reúne vagas de estágio, trainee, aprendiz e júnior em TI, remotas no Brasil ou na Região Metropolitana do Recife. Um filtro separa as vagas, e cada uma vira um card no Notion com a mensagem pronta. A publicação no grupo de WhatsApp é manual.
 
-As fontes são Gupy, Sólides e InHire. Greenhouse e Lever já têm leitura pronta, mas nenhuma empresa cadastrada.
+As fontes são Gupy, Sólides, InHire e a página de vagas do iFood, no Greenhouse. A leitura do Lever está pronta, mas sem empresa cadastrada.
 
 ## Aviso
 
@@ -60,7 +60,6 @@ python memoria.py enviar           # depois; exige permissão de escrita no repo
 | `memoria.py` | Guarda as vagas já vistas e as sincroniza com a branch `estado` |
 | `testes.py`, `simulacao.py`, `sonda.py` | Testes das regras, do fluxo e dos formatos reais |
 | `dados/` | Vocabulário do filtro, títulos com o resultado esperado e empresas do InHire |
-| `docs/` | Guia, decisões e pendências |
 | `.github/workflows/` | Coleta agendada e testes |
 | `CLAUDE.md`, `.claude/` | Instruções e permissões para agentes de IA |
 

@@ -31,6 +31,8 @@ def rodar():
         ("Dev Júnior", dict(modelo="remoto", publicada=ha(1), prazo=ha(3)), "descartar"),
         ("Banco de Talentos | Dev Júnior", dict(modelo="remoto", publicada=ha(1)), "descartar"),
         ("Dev Júnior", dict(modelo="remoto"), "revisar"),
+        ("Dev Júnior", dict(modelo="?", cidade="Brasil", publicada=ha(1)), "revisar"),
+        ("Dev Júnior", dict(modelo="?", cidade="São Paulo, Brazil", publicada=ha(1)), "descartar"),
         ("Dev Júnior", dict(modelo="remoto", tipo="vacancy_type_talent_pool", publicada=ha(1)), "descartar"),
         ("Suporte Técnico de TI", dict(modelo="remoto", tipo="vacancy_type_trainee", publicada=ha(1)), "publicar"),
     ]: confere(avaliar(nova("teste", 1, titulo, "X", "http://x", **k))[0], esperado, titulo)

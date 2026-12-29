@@ -12,6 +12,6 @@ HOMONIMOS = {"paulista", "moreno", "cabo", "rmr"}     # só valem se o texto tam
 IDADE_MAX_DIAS = 15             # pode ficar assim: vistos.json impede que a mesma vaga volte
 PAUSA = 1.5                     # segundos entre requisições
 PAUSA_INHIRE = 0.5              # são centenas de empresas, uma chamada curta para cada
-GREENHOUSE = []                 # boards.greenhouse.io/<slug>
+GREENHOUSE = ["ifoodcarreiras"]   # job-boards.greenhouse.io/<slug>
 LEVER = []                      # jobs.lever.co/<slug>
 UA = "coletor-vagas-comunidade/1.0 (uso comunitario, baixo volume)"

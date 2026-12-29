@@ -45,7 +45,8 @@ def avaliar(v):
     prazo, pub = data(v.get("prazo")), data(v.get("publicada"))
     if prazo and prazo.date() < HOJE.date(): return "descartar", "prazo encerrado", ""
     if pub and (HOJE - pub).days > IDADE_MAX_DIAS: return "descartar", "antiga", ""
-    if v["modelo"] != "remoto" and not na_regiao(v.get("cidade"), v.get("estado") or ""): return "descartar", "local", ""
+    so_pais = v["modelo"] == "?" and norm(v.get("cidade")) in ("brasil", "brazil")     # pode ser remoto: vai para revisar
+    if v["modelo"] != "remoto" and not so_pais and not na_regiao(v.get("cidade"), v.get("estado") or ""): return "descartar", "local", ""
     d, motivo, area = filtro.classificar(v["titulo"], v.get("descricao"), v.get("tipo"))
     if d == "publicar" and not pub: return "revisar", "sem data de publicação", area
     if d == "publicar" and v["modelo"] == "?": return "revisar", "modelo de trabalho indefinido", area
@@ -59,7 +60,7 @@ def chave(v):
                      "remoto" if v["modelo"] == "remoto" else local])
 
 def mensagem(v):
-    onde = "Remoto" if v["modelo"] == "remoto" else f"{v['modelo'].capitalize()} em {v['cidade'] or '(conferir)'}"
+    onde = "Remoto" if v["modelo"] == "remoto" else f"{v['cidade'] or 'Local'} (conferir se é remoto)" if v["modelo"] == "?" else f"{v['modelo'].capitalize()} em {v['cidade'] or '(conferir)'}"
     entrada, _, acima = filtro.nivel(v["titulo"])
     n = entrada | {filtro.TIPOS.get(v.get("tipo"))}
     nivel = next((r for k, r in (("estagio", "Estágio"), ("aprendiz", "Jovem aprendiz"), ("trainee", "Trainee"),

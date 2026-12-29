@@ -3,7 +3,7 @@ A simulação só prova o que supomos; esta prova que a suposição ainda vale. 
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 import fontes, notion as tabela
-from config import ESTADO, MUNICIPIOS, PAUSA, PAUSA_INHIRE, UA
+from config import ESTADO, GREENHOUSE, MUNICIPIOS, PAUSA, PAUSA_INHIRE, UA
 from rede import get
 from vaga import data, modelo, na_regiao
 
@@ -64,6 +64,13 @@ def inhire():
     js = re.findall(r'src="([^"]+\.js)"', pagina(f"{site}/vagas"))
     confere(any('"/vagas/:jobId/:jobSlug"' in pagina(urllib.parse.urljoin(site, u)) for u in js), "inhire: rota do link da vaga")
 
+def greenhouse():
+    for s in GREENHOUSE:
+        vagas = get(f"https://boards-api.greenhouse.io/v1/boards/{s}/jobs").get("jobs", [])
+        falta = {k for j in vagas for k in faltam(j, ("id", "title", "company_name", "absolute_url", "location", "first_published"))}
+        confere(bool(vagas) and not falta, f"greenhouse {s}: vagas e campos", falta or "nenhuma vaga")
+        time.sleep(PAUSA)
+
 def notion():
     if not (os.getenv("NOTION_TOKEN") and os.getenv("NOTION_DATABASE_ID")): print("       notion: não configurado, pulado"); return
     destino = tabela.fonte_de_dados({"id": os.environ["NOTION_DATABASE_ID"]})
@@ -74,7 +81,7 @@ def notion():
 
 if __name__ == "__main__":
     tabela.ler_env()
-    for fonte in (gupy, solides, inhire, notion):
+    for fonte in (gupy, solides, inhire, greenhouse, notion):
         try: fonte()
         except Exception as e: confere(False, fonte.__name__, e)
     sys.exit(1 if ruins else 0)

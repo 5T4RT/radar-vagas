@@ -36,7 +36,7 @@ def fonte_de_dados(banco):
 
 def gravar(v, status, destino):
     prazo = data(v.get("prazo"))
-    local = "Remoto" if v["modelo"] == "remoto" else f"{v['modelo'].capitalize()}: {v['cidade'] or 'conferir'}"
+    local = "Remoto" if v["modelo"] == "remoto" else f"Conferir: {v['cidade']}" if v["modelo"] == "?" else f"{v['modelo'].capitalize()}: {v['cidade'] or 'conferir'}"
     props = {"Vaga": {"title": texto(v["titulo"])}, "Empresa": {"rich_text": texto(v["empresa"])},
              "Status": {"select": {"name": status}}, "Área": {"select": {"name": sem_virgula(v["area"] or "a conferir")}},
              "Local": {"rich_text": texto(local)}, "Motivo": {"rich_text": texto(v["motivo"])},
