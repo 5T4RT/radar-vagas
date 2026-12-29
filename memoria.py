@@ -52,7 +52,7 @@ def enviar():
     if pai and ler() == antiga: print("memória: sem mudança"); return
     blob = git("hash-object", "-w", "--stdin", entrada=VISTOS.read_bytes())[1].strip()
     arvore = git("mktree", entrada=f"100644 blob {blob}\tvistos.json\n".encode())[1].strip()
-    commit = git(*ROBO, "commit-tree", arvore, *(["-p", pai] if pai else []), "-m", "memória atualizada")[1].strip()
+    commit = git(*ROBO, "commit-tree", arvore, *(["-p", pai] if pai else []), "-m", "chore: atualiza a memória de vagas vistas")[1].strip()
     git("push", "origin", f"{commit}:refs/heads/{BRANCH}")
     print(f"memória: {len(ler())} registros enviados")
 

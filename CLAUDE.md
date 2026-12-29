@@ -39,6 +39,7 @@ Fonte nova: módulo em `fontes/`, linha em `ATIVAS`, resposta falsa em `simulaca
 ## Regras do projeto
 
 - Só biblioteca padrão, Python 3.10+. Custo zero.
+- Commits semânticos, em português: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `ci:`, `chore:`. Sem coautoria nem crédito a ferramenta, em commits e PRs.
 - Correção de filtro começa por uma linha em `dados/testes_filtro.tsv` que falha; depois se ajusta `dados/termos_ti.json`. Só mexa em `filtro.py` se a regra mudar.
 - Na dúvida, a vaga vai para `revisar`, não para `descartar`.
 - Uma fonte que falha não derruba as outras, mas a execução termina com código 1.
