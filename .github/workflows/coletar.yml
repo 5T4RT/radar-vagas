@@ -1,7 +1,7 @@
 name: coletar vagas
 on:
   schedule:
-    - cron: "17 10,17 * * 1-5"   # 07:17 e 14:17 em Recife (UTC-3)
+    - cron: "17 14,20 * * 1-5"   # 11:17 e 17:17 em Recife (UTC-3)
   workflow_dispatch:
 permissions:
   contents: write                # só para gravar a branch "estado"

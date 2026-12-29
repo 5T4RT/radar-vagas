@@ -41,7 +41,7 @@ python memoria.py enviar           # depois; exige permissão de escrita no repo
 
 | Workflow | Quando roda | O que faz |
 | --- | --- | --- |
-| `coletar.yml` | 07:17 e 14:17 (Recife), de segunda a sexta, ou à mão | Testa, coleta, cria os cards e atualiza a branch `estado` |
+| `coletar.yml` | 11:17 e 17:17 (Recife), de segunda a sexta, ou à mão | Testa, coleta, cria os cards e atualiza a branch `estado` |
 | `testes.yml` | Push na `main` e pull requests | Roda os testes e a simulação, sem segredos |
 
 `NOTION_TOKEN` e `NOTION_DATABASE_ID` são segredos do repositório. O `.env` nunca deve ser versionado.
